@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CryptoPlus | Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+/* ================= PAGE BACKGROUND ================= */
+body{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+
+  font-family:"Segoe UI",Inter,system-ui;
+  color:white;
+
+  justify-content:flex-start;   
+  padding-left:12%;              
+
+
+  background:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+    #0a1f44;
+  background-size:42px 42px;
+  animation:gridMove 20s linear infinite;
+}
+
+/* YELLOW GLOW */
+body::after{
+  content:"";
+  position:fixed;
+  top:-20%;
+  right:-10%;
+  width:60%;
+  height:140%;
+  background:radial-gradient(circle,rgba(250,204,21,0.25),transparent 65%);
+  pointer-events:none;
+}
+
+/* GRID ANIMATION */
+@keyframes gridMove{
+  from{background-position:0 0,0 0}
+  to{background-position:80px 80px,80px 80px}
+}
+
+/* ================= LOGIN CARD ================= */
+.card{
+  position:relative;
+  z-index:2;
+  width:380px;
+  padding:36px 32px;
+  border-radius:18px;
+
+  background:rgba(255,255,255,.06);
+  backdrop-filter:blur(160px);
+  border:1px solid rgba(255,255,255,.14);
+
+  box-shadow:
+    0 0 0 1px rgba(250,204,21,.12),
+    0 20px 50px rgba(0,0,0,.45);
+
+  text-align:center;
+  animation:popIn .4s ease;
+}
+
+@keyframes popIn{
+  from{opacity:0;transform:scale(.95)}
+  to{opacity:1;transform:scale(1)}
+}
+
+/* ================= TITLE ================= */
+.card h2{
+  font-size:30px;
+  margin-bottom:22px;
+  color:#facc15;
+  letter-spacing:1px;
+  text-shadow:0 0 12px rgba(250,204,21,.45);
+}
+
+/* ================= INPUT ================= */
+.card input{
+  width:100%;
+  padding:14px 18px;
+  margin-bottom:16px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.25);
+  background:#020617;
+  color:white;
+  font-size:14px;
+  outline:none;
+}
+
+.card input::placeholder{
+  color:#94a3b8;
+}
+
+/* ================= BUTTON ================= */
+.card button{
+  width:100%;
+  margin-top:8px;
+  padding:14px;
+  border-radius:999px;
+  border:none;
+  cursor:pointer;
+
+  font-weight:900;
+  font-size:15px;
+  letter-spacing:.5px;
+
+  color:#0a1f44;
+  background:#facc15;
+
+  transition:.3s;
+}
+
+.card button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 0 22px rgba(250,204,21,.45);
+}
+
+/* ================= LINK ================= */
+.card a{
+  display:block;
+  margin-top:18px;
+  font-size:14px;
+  color:#94a3b8;
+  text-decoration:none;
+}
+
+.card a:hover{
+  color:#facc15;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>Login</h2>
+{% if error %}
+<p style="color:#ef4444; margin-bottom:12px;">{{ error }}</p>
+{% endif %}
+
+  <form method="post">
+    <input name="email" placeholder="Email" required>
+<input name="password" type="password" placeholder="Password" required>
+
+    <button type="submit">Login</button>
+  </form>
+
+  <a href="/register">Create new account</a>
+</div>
+
+</body>
+</html>

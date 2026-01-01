@@ -1,0 +1,65 @@
+<!-- COMMON NAVBAR -->
+<style>
+.nav{
+  position:fixed;
+  top:0;left:0;
+  width:100%;
+  padding:22px 8%;
+  display:flex;
+  align-items:center;
+  gap:28px;
+  background:rgba(10,31,68,.92);
+  z-index:100;
+}
+.logo{
+  font-size:28px;
+  font-weight:900;
+  color:#facc15;
+}
+.nav p{
+  font-weight:bold;
+  cursor:pointer;
+  margin-left: 100px;
+}
+.nav button{
+  margin-left:auto;
+  padding:10px 26px;
+  border-radius:999px;
+  background:#facc15;
+  border:none;
+  font-weight:800;
+  color:#0a1f44;
+  cursor:pointer;
+}
+</style>
+
+<div class="nav">
+  <div class="logo">CRYPTOPLUS</div>
+
+  <p onclick="location.href='{{ url_for('home') }}'">Home</p>
+  <p onclick="location.href='{{ url_for('sip_page') }}'">Sip</p>
+
+  <!-- ALWAYS VISIBLE -->
+  <p onclick="secureNav('{{ url_for('wallet') }}')">Wallet</p>
+  <p onclick="secureNav('{{ url_for('portfolio') }}')">Portfolio</p>
+  <p onclick="secureNav('{{ url_for('profile') }}')">Profile</p>
+
+  {% if user %}
+    <button onclick="location.href='{{ url_for('logout') }}'">Logout</button>
+  {% else %}
+    <button onclick="location.href='{{ url_for('login') }}'">Login</button>
+  {% endif %}
+</div>
+
+<script>
+  // Flask se login status (LOGIC ONLY)
+  const isLoggedIn = {{ 'true' if user else 'false' }};
+
+  function secureNav(url){
+    if(isLoggedIn){
+      window.location.href = url;       // login user
+    }else{
+      window.location.href = "{{ url_for('login') }}"; // logout user
+    }
+  }
+</script>
