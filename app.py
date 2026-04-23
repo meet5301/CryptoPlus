@@ -7,17 +7,13 @@ import random
 import threading
 import time
 import os
-from pymongo import MongoClient
 
 
 app = Flask(__name__)
 app.secret_key = "cryptoplus"
 
 # ================= MONGODB =================
-MONGO_URI = os.environ.get("mongodb+srv://CryptoPlus:CryptoPlus@cryptoplus.cgzxt7u.mongodb.net/cryptoplus?appName=CryptoPlus")
-client = MongoClient(MONGO_URI)
-
-
+client = MongoClient("mongodb://localhost:27017/")
 db = client["cryptoplus"]
 users_col = db["users"]
 transfers_col = db["transfers"]
@@ -40,7 +36,6 @@ COINS = {
     "LUM": "Lumina",
     "PRM": "Prisma"
 }
-
 
 # ================= WALLET =================
 def create_wallet():
@@ -314,7 +309,6 @@ def portfolio():
         sip_returns=sip_returns
     )
 
-
 # ================= WALLET (RESTORED) =================
 @app.route("/wallet")
 def wallet():
@@ -336,7 +330,6 @@ def wallet():
         running_trades=running_trades,
         user=session.get("user")
     )
-
 
 # ================= PROFILE (RESTORED) =================
 @app.route("/profile")
@@ -422,15 +415,6 @@ def save_investment():
     })
 
     return redirect(url_for("sip_page"))
-
-
-
-
-
-    
-
-
-
 
 @app.route("/sip/start", methods=["POST"])
 def start_sip():
@@ -679,6 +663,3 @@ if __name__ == "__main__":
     app.run(debug=False)
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=10000)
-
-
-
